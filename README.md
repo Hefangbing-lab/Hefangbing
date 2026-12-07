@@ -1,28 +1,20 @@
-:::center
+<h1 align="center">何芳兵</h1>
 
-# 何芳兵
+<p align="center">
+  (+86)15504578040 | 河南大学 | 计算机科学与技术 | <a href="mailto:H15504578040@outlook.com">H15504578040@outlook.com</a>
+</p>
 
-(+86)15504578040 | 河南大学 | 计算机科学与技术 | H15504578040@outlook.com
-
-:::
+---
 
 ## 教育背景
 
-::: left
+| 学校 / 专业 | 时间 |
+| :--- | ---: |
+| **河南大学** \| 计算机与信息工程学院 \| 计算机科学与技术（本科） | 2024.09 - 2028.06（预计） |
 
-**河南大学** | 计算机与信息工程学院 | 计算机科学与技术（本科）
+**荣誉证书：** AWS 解决方案架构师（助理级，2026.05）| 软考软件设计师（中级，2025.11）| CET-6（2025.12）
 
-:::
-
-::: right
-
-2024.09 - 2028.06（预计）
-
-:::
-
-**荣誉证书：AWS 解决方案架构师** (助理级，2026.05) | **软考软件设计师** (中级，2025.11) | **CET-6** (2025.12)
-
-百度之星程序设计大赛省级奖项(2026.05) | “工行杯”全国大学生金融科技创新大赛省级奖项(2025.03)
+百度之星程序设计大赛省级奖项（2026.05）| “工行杯”全国大学生金融科技创新大赛省级奖项（2025.03）
 
 ## 专业技能
 
@@ -33,19 +25,11 @@
 
 ## 项目经历
 
-::: left
+| 项目 | 时间 |
+| :--- | ---: |
+| **基于 Kubernetes 的微服务可观测性平台 \| 个人项目** | 2026.10 - 2026.11 |
 
-**基于 Kubernetes 的微服务可观测性平台 | 个人项目**
-
-:::
-
-::: right
-
-2026.10 - 2026.11
-
-:::
-
-icon:github https://github.com/Hefangbing-lab/k8s-observability
+🔗 [GitHub 仓库](https://github.com/Hefangbing-lab/k8s-observability)
 
 两个 **Go** 微服务部署在本地 **K8s** 集群，用同一个 traceID 串起指标、日志和链路，排查慢请求时可以从 P99 面板直接跳到对应的调用链。
 
@@ -54,19 +38,11 @@ icon:github https://github.com/Hefangbing-lab/k8s-observability
 - **韧性与部署：** 给下游调用加了超时、连接池和 context 取消，下游超时返回 504、连接被拒返回 502，排障时不用再猜；部署上配了存活、就绪、启动三个探针、资源限制、NetworkPolicy 和优雅关闭，CI 用 GitHub Actions 跑测试、构建 amd64/arm64 镜像，构建完把 commit SHA 写回 Kustomize。
 - **容量与压测：** 压测时先用本机 port-forward，发现瓶颈在转发连接而不是服务本身，改成用 5MB 的 scratch 镜像在集群里起 Job 施压。50 并发跑 60 秒，实测 34.8 万请求、0 错误，约 5,800 QPS，P99 85.9ms。结论只在单节点、纯内存、无 HPA 时成立。
 
-::: left
+| 项目 | 时间 |
+| :--- | ---: |
+| **基于 Kubebuilder 的 Redis Operator \| 个人项目** | 2026.11 |
 
-**基于 Kubebuilder 的 Redis Operator | 个人项目**
-
-:::
-
-::: right
-
-2026.11
-
-:::
-
-icon:github https://github.com/Hefangbing-lab/redis-operator
+🔗 [GitHub 仓库](https://github.com/Hefangbing-lab/redis-operator)
 
 用一条 **RedisCluster** 自定义资源描述 3 节点 Redis 集群（1 主 2 从），Operator 负责创建 StatefulSet 和两个 Service，并把主节点 INFO replication 里的真实复制关系写回 status。
 
@@ -78,17 +54,9 @@ icon:github https://github.com/Hefangbing-lab/redis-operator
 
 ## 科研经历
 
-::: left
-
-**基于卷积神经网络（CNN）的极移时间序列预测** 河南大学科研项目
-
-:::
-
-::: right
-
-2025.03 - 2025.08
-
-:::
+| 项目 | 时间 |
+| :--- | ---: |
+| **基于卷积神经网络（CNN）的极移时间序列预测** 河南大学科研项目 | 2025.03 - 2025.08 |
 
 - **建模与对照：** 参与极移预测课题，用 Python 清洗 60 余年序列并滑窗，搭 LS + CNN 模型，与 LS + LSTM 基线对比误差。
 - **训练值守：** 负责长时训练值守：出现 loss 异常、进度停滞或显存不足时，判断是数据、超参数还是资源问题；中断后校验 checkpoint 与预测输出，避免把进程重启当成恢复成功。
